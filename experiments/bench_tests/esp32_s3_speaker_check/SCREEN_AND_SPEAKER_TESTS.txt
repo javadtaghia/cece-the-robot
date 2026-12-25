@@ -32,6 +32,6 @@ The screen answers at 0x3D and the servo driver at 0x44. The builder saw the
 words on the screen, on USB and on battery. The song ran on the ESP without
 reported audio errors. After the amplifier was rewired as above, with VCC on
 5 V, the builder heard the song clearly but found it too quiet at VOLUME 1300.
-VOLUME in S3ChristmasSong is now 16384 (50%), uploaded to the board; that
-level has not been heard yet.
+At VOLUME 16384 (50%, the current setting) the builder reported that it
+worked well on battery power, with USB unplugged.
 S3SpeakerCheck compiles but has not been run on the board.

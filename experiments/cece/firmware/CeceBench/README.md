@@ -5,7 +5,7 @@ This project builds real Arduino ESP32-C3 firmware. It is currently a component 
 ## Checked so far
 
 - Wokwi runs the compiled C3 firmware and shows a modeled HC-SR04 range reading of about 25 cm. An I2C scan detects the modeled PCA9685 servo driver at 0x44. This is functional simulation, not electrical or mechanical certification.
-- An SSD1327 custom-chip model displays the firmware's status screen in Wokwi; the simulated ESP32 I2C scan detects it at 0x3D. The model covers the command subset used by this firmware, not the complete display controller, and the physical display remains untested.
+- An SSD1327 custom-chip model displays the firmware's status screen in Wokwi; the simulated ESP32 I2C scan detects it at 0x3D. The model covers the command subset used by this firmware, not the complete display controller, and this ESP32-C3 firmware has not been run on the physical display. The display itself works with the ESP32-S3 [screen tests](../../../bench_tests/esp32_s3_speaker_check/SCREEN_AND_SPEAKER_TESTS.txt).
 - The simulated ESP32 connected to Wokwi Wi-Fi and sent text requests through its private gateway to the PC bridge, receiving responses from Ollama and from OpenAI via AtBots ChatGPT sign-in. It has also retrieved live Sydney weather through the updated bridge. The separate API-key provider has only mocked tests.
 - Wokwi does not emulate the ESP32-C3 I2S peripheral. The firmware contains hardware I2S `mic` and `beep` diagnostics, but the microphone, amplifier and speaker have not been emulated or tested on hardware. The experimental robot microphone Wi-Fi path is unverified; camera, robot-side speech playback and a validated walking controller remain outstanding. The camera interface and model are not selected.
 

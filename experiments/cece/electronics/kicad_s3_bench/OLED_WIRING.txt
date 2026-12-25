@@ -27,9 +27,11 @@ Do not add SPI wiring. The symbol shows the four connected QT functions.
 Firmware setup: Wire.begin(5, 6); use the Adafruit_SSD1327 library,
 128 x 128, I2C address 0x3D, reset pin -1 for the QT connection.
 Start at 100 kHz while checking the shared bus. Scan for 0x3D and 0x44.
-This schematic change does not add or validate display firmware.
-No physical OLED test, regulator load test or I2C rise-time measurement
-has been performed. Verify operation alongside camera, Wi-Fi and servos.
+Physical test, 25 December 2026: the OLED answered at 0x3D and showed text
+correctly on USB and on battery, drawing at 400 kHz. Test programs and notes:
+experiments/bench_tests/esp32_s3_speaker_check/SCREEN_AND_SPEAKER_TESTS.txt.
+No regulator load test or I2C rise-time measurement has been performed.
+Operation alongside camera, Wi-Fi and moving servos is still to be verified.
 
 Checks: KiCad ERC and exported-net checks include OLED power, ground,
 SDA and SCL and preservation of ultrasonic and servo connections.
