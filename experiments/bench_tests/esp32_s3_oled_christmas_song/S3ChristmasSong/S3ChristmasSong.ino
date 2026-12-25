@@ -73,7 +73,7 @@ constexpr Note SONG[] = {
   {0,20}};
 constexpr uint32_t SAMPLE_RATE = 16000;
 constexpr int HALF_BEAT = SAMPLE_RATE * 3 / 20;  // 150 ms, 200 beats per minute
-constexpr float VOLUME = 5000;                   // about 15% of full scale
+constexpr float VOLUME = 16384;                  // 50% of full scale (32767)
 I2SClass speaker(I2S_NUM_1);
 const char *volatile songState = "STARTING";
 
