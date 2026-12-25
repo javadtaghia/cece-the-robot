@@ -7,10 +7,10 @@ hardware repository. It is an independent repository, not a GitHub fork.
 
 ## Download Cece
 
-Open the [`codex/cece2` branch](https://github.com/javadtaghia/cece-the-robot/tree/codex/cece2) and choose **Code → Download ZIP**. Extract the whole folder so KiCad can find its symbol library and Arduino can find the sketch headers. This branch includes the current ESP carrier and wiring sheet, the Cece prototype plate, and the separate Cece 2 walking study. To get an updatable copy instead:
+Open the [`main` branch](https://github.com/javadtaghia/cece-the-robot/tree/main) and choose **Code → Download ZIP**. Extract the whole folder so KiCad can find its symbol library and Arduino can find the sketch headers. This branch includes the current ESP carrier and wiring sheet, the Cece prototype plate, and the separate Cece 2 walking study. To get an updatable copy instead:
 
 ```sh
-git clone --branch codex/cece2 https://github.com/javadtaghia/cece-the-robot.git
+git clone https://github.com/javadtaghia/cece-the-robot.git
 cd cece-the-robot
 ```
 
