@@ -30,6 +30,7 @@ Libraries: Adafruit SSD1327, Adafruit GFX, Adafruit BusIO.
 RESULTS, 25 DECEMBER 2026
 The screen answers at 0x3D and the servo driver at 0x44. The builder saw the
 words on the screen, on USB and on battery. The song ran on the ESP without
-reported audio errors, but no sound was heard before the amplifier's clock
-wires were moved off D4/D5. Sound after rewiring is not yet confirmed.
+reported audio errors. After the amplifier was rewired as above, with VCC on
+5 V, the builder heard the song clearly but found it too quiet at VOLUME 1300.
+VOLUME in S3ChristmasSong is now 5000; that level has not been heard yet.
 S3SpeakerCheck compiles but has not been run on the board.
