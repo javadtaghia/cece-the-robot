@@ -1,0 +1,35 @@
+Cece: screen and speaker tests, XIAO ESP32-S3 Sense
+
+PROGRAMS
+S3OledHello      Shows one word on the screen. Edit WORD_TO_SHOW to change it.
+S3OledChristmas  "Merry Christmas Hannah" with dancing letters, no sound.
+S3ChristmasSong  The same words plus Jingle Bells on the speaker.
+S3SpeakerCheck   Loud beeps; the screen shows audio start, data rate, write
+                 errors and whether each audio pin is switching (OK / STUCK).
+None of them move the legs. Each switches the servo driver outputs off.
+Each one REPLACES the walking program until that is uploaded again.
+
+WIRING (combined schematic revision 1.5)
+Screen, Adafruit 4741:  VIN 3V3, GND GND, SDA D4/GPIO5, SCL D5/GPIO6.
+Amplifier, DFR0954:     VCC regulated UBEC 5 V, GND common ground,
+                        BCLK D3/GPIO4, LRC D7/GPIO44, DIN D6/GPIO43.
+                        Leave SD, GAIN and NC open.
+Speaker:                only across SPK+ and SPK-; neither goes to GND.
+The amplifier must NOT share D4/D5 with the screen and servo driver.
+
+POWER: NEVER HAVE USB AND THE BATTERY ON TOGETHER
+To program: battery switch off, main battery lead unplugged, JP1 removed,
+then plug in USB. To run on battery: unplug USB first, refit JP1, support
+Cece and keep fingers clear of the legs, then switch on.
+The amplifier has no 5 V on USB alone, so expect silence there.
+
+ARDUINO SETTINGS
+Board XIAO_ESP32S3, USB CDC On Boot enabled, PSRAM OPI. ESP32 core 3.3.12.
+Libraries: Adafruit SSD1327, Adafruit GFX, Adafruit BusIO.
+
+RESULTS, 25 DECEMBER 2026
+The screen answers at 0x3D and the servo driver at 0x44. The builder saw the
+words on the screen, on USB and on battery. The song ran on the ESP without
+reported audio errors, but no sound was heard before the amplifier's clock
+wires were moved off D4/D5. Sound after rewiring is not yet confirmed.
+S3SpeakerCheck compiles but has not been run on the board.
