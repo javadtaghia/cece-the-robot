@@ -30,6 +30,11 @@ distance acquisition. Firmware must send a >=10 us TRIG pulse, measure
 ECHO with a timeout and space measurements appropriately for the module.
 Confirm the actual HC-SR04 responds reliably to a 3.3 V trigger.
 
+Physical test, 26 December 2026: with S3UltrasoundCheck the sensor showed a
+distance in cm using the 3.3 V trigger. Distance accuracy was not checked.
+D1 here is the ESP32 pin, not the power diode D1 beside JP1. See
+experiments/bench_tests/esp32_s3_all_parts_check/ALL_PARTS_TEST.txt.
+
 Validation: KiCad ERC reports zero violations on the single sheet. The exported
 netlist check verifies the divider, direct ESP-to-sensor connectivity,
 power routing, I2C and all four servo channels. These are schematic checks;

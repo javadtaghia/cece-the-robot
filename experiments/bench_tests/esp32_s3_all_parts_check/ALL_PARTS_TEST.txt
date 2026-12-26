@@ -1,0 +1,57 @@
+Cece: all-parts and ultrasound tests, XIAO ESP32-S3 Sense
+
+PROGRAMS
+S3AllPartsCheck    Ultrasound, screen, speaker, microphone and camera together.
+S3UltrasoundCheck  Ultrasound only (folder esp32_s3_ultrasound_check). Finds
+                   wiring faults and shows on the screen what to fix.
+Neither moves the legs or uses Wi-Fi. Each switches the servo driver outputs
+off, and each REPLACES the program on the board, including walking.
+
+WIRING (combined schematic revision 1.5)
+Screen and speaker: see SCREEN_AND_SPEAKER_TESTS.txt in esp32_s3_speaker_check.
+Camera, microphone: on the ESP32 Sense board, no wiring.
+HC-SR04 VCC:        regulated UBEC 5 V. GND: common ground.
+HC-SR04 TRIG:       ESP32 pin D0/GPIO1.
+HC-SR04 ECHO:       through 2.2 kohm to ESP32 pin D1/GPIO2, with 3.3 kohm from
+                    that pin to GND. NEVER straight to D1: ECHO is 5 V.
+100 nF capacitor:   across the sensor's VCC and GND.
+The schematic also calls the power diode D1. ECHO goes to the ESP32 pin D1.
+
+POWER: NEVER HAVE USB AND THE BATTERY ON TOGETHER
+To program: battery switch off, main battery lead unplugged, JP1 removed,
+then plug in USB. To run on battery: unplug USB first, refit JP1, support
+Cece and keep fingers clear of the legs, then switch on.
+The sensor and amplifier have no 5 V on USB alone, so expect DIST NO SENSOR
+and no beep there. The screen, camera and microphone work on USB.
+
+BEFORE SWITCHING THE BATTERY ON
+With all power off, measure ESP32 pin D1 to GND: about 3.3 kohm. A reading of
+about 5.5 kohm means D1 is on the ECHO side of the 2.2 kohm resistor: fix it
+first. The programs cannot detect ECHO wired straight to D1.
+
+ALL-PARTS SCREEN
+Picture            Live black-and-white camera view, about 4 a second.
+DIST 23 cm         Ultrasound distance. "far" means nothing in range.
+DIST FIX D1 WIRE   D1 does not reach the 3.3 kohm resistor to GND.
+DIST NO SENSOR     D1 wire is fine but the sensor does not answer.
+MIC bar            Grows with sound; clap to test it.
+BEEP heard by mic  The microphone picked up Cece's own beep. The beep sounds
+                   once a second, higher as something gets closer.
+
+ULTRASOUND-ONLY SCREEN
+WORKS 23 cm / FIX D1 WIRE / ECHO TOO WEAK / SENSOR SILENT, with details.
+
+ARDUINO SETTINGS
+Board XIAO_ESP32S3, USB CDC On Boot enabled, PSRAM OPI. ESP32 core 3.3.12.
+Libraries: Adafruit SSD1327, Adafruit GFX, Adafruit BusIO.
+
+RESULTS, 26 DECEMBER 2026
+All-parts test, first version: on USB the screen, camera and microphone
+reported OK. The builder then confirmed the picture, beep and microphone, but
+the ultrasound showed DIST NO SENSOR.
+Ultrasound-only test: D1 read 3.15 V with the weak pull-up on, meaning open.
+After the builder reworked the wiring it showed a distance in cm. The exact
+bad joint was not identified, and distances were not checked with a ruler.
+Still to confirm: that ECHO still goes through both resistors after the fix.
+The current all-parts version, which adds the D1 wire check, compiles but has
+not run on the board. All five parts together are not yet confirmed.
