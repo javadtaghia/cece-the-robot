@@ -1,0 +1,73 @@
+{
+ "printed_vs_printed": {},
+ "same_check_on_old_model": {},
+ "part_vs_printed": {
+  "hip motor +X": {
+   "Right_Leg": 13.88
+  },
+  "hip motor -X": {
+   "Left_Leg": 13.88
+  },
+  "R16 holder": {
+   "Cece_Head_R5": 12.2
+  },
+  "ESP32 + camera": {
+   "Cece_Head_R5": 649.69
+  }
+ },
+ "part_vs_OLD_printed": {
+  "hip motor +X": {
+   "Leg": 13.88
+  },
+  "hip motor -X": {
+   "LegL": 13.88
+  },
+  "R16 holder": {
+   "Head": 12.2
+  },
+  "ESP32 + camera": {
+   "Head": 649.69
+  }
+ },
+ "part_vs_part": {
+  "ESP32 pin rows + plugs / R16 holder": 221.59,
+  "R16 holder / ESP32 + camera": 331.39,
+  "ESP32 + camera / USB plug at ESP32": 30.8,
+  "front cable turns up / front cable folded over battery": 161.88
+ },
+ "motor_straight_drop": {
+  "1": {},
+  "-1": {}
+ },
+ "battery_slides_out_the_back": {},
+ "loaded_shelf_lifts_out": {},
+ "closed_head_lifts_off": {},
+ "wired_switch_comes_out": {},
+ "loaded_power_tray_lifts_out": {},
+ "tool_access_blocked": {},
+ "weights_g_solid_PLA": {
+  "Cece_Body_R5": 42.5,
+  "Cece_Shelf_R5": 12.5,
+  "Cece_Power_Tray_R5": 3.5,
+  "Cece_Battery_Door_R5": 2.7,
+  "Cece_Power_Button_R5": 0.1,
+  "Cece_Sensor_Bar_R5": 1.4,
+  "Cece_Head_R5": 42.5,
+  "Cece_Rear_Cover_R5": 10.1,
+  "Cece_Speaker_Clip_R5": 0.5,
+  "Cece_Heart_Frame_R5": 5.0
+ },
+ "assumed": {
+  "ring_reserved": [
+   17.6,
+   22,
+   11
+  ],
+  "capacitor_reserved": [
+   12,
+   23,
+   11
+  ],
+  "note": "cables are reserved corridors, not modelled wires; geometry only, not a physical fit or strength test"
+ }
+}
